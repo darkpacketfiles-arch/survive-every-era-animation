@@ -1,54 +1,34 @@
-# Remotion video
+# Survive Every Era: animation project
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Remotion (React) project for the channel's 2D explorer character. Every video uses the same character file, so he looks identical in all videos.
 
-Welcome to your Remotion project!
+## Character ko kaise use karein
+
+```tsx
+import { Character } from "./character/Character";
+
+<Character action="walk" view="side" expression="happy" x={600} y={1000} scale={1.5} />
+```
+
+- `action`: `idle`, `wave`, `walk`, `talk`, `jump`
+- `view`: `front`, `threeQuarter`, `side`, `back`
+- `expression`: `happy`, `excited`, `surprised`, `scared`, `worried`, `determined`, `thinking`
+- `x`, `y`: feet position in pixels (video is 1920 x 1080)
+- `flip`: face the other way
+- `pose`: override any joint, e.g. `{ armR: -90 }`
+
+## Files
+
+- `src/character/rig.ts`: how he looks. **Don't change this** unless you want to change him in every video.
+- `src/character/poses.ts`: animations (walk, wave, talk, jump, blink).
+- `src/scenes/`: scenes. `DemoScene.tsx` is a 13 second example to copy. `DesertBackdrop.tsx` is a sample era background.
+- `CharacterSheet` still: all angles and expressions, to check he still looks right.
 
 ## Commands
 
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
+```bash
+npm i
+npm run dev                                 # preview in browser (Remotion Studio)
+npx remotion render DemoScene out/demo.mp4  # render a video
+npx remotion still CharacterSheet out/sheet.png
 ```
-
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
